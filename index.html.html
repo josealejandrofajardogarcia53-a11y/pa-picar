@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Antojitos pa' picar</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: linear-gradient(rgba(80,0,120,0.7), rgba(120,0,180,0.7)),
+    url('https://images.unsplash.com/photo-1550547660-d9450f859349');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+}
+
+header {
+    background: rgba(50, 0, 80, 0.9);
+    text-align: center;
+    padding: 20px;
+}
+
+header img {
+    width: 120px;
+}
+
+nav {
+    background: rgba(120, 0, 180, 0.9);
+    padding: 10px;
+    text-align: center;
+}
+
+nav button {
+    margin: 5px;
+    padding: 10px;
+    border: none;
+    background: #d9b3ff;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 20px;
+    background: rgba(0,0,0,0.5);
+    margin: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.galeria {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.galeria img {
+    width: 250px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* PRODUCTOS */
+.productos-container {
+    display: flex;
+    gap: 20px;
+}
+
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    flex: 1;
+}
+
+.producto {
+    background: rgba(128, 0, 255, 0.3); /* morado transparente */
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    backdrop-filter: blur(5px); /* efecto vidrio */
+}
+
+.producto img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+button.comprar {
+    background: purple;
+    color: white;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+}
+
+/* CARRITO */
+.carrito {
+    width: 300px;
+    background: rgba(128, 0, 255, 0.3); /* morado transparente */
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <img src="img/logo.jpg">
+    <h1>Antojitos pa' picar</h1>
+</header>
+
+<nav>
+    <button onclick="mostrarSeccion('inicio')">Inicio</button>
+    <button onclick="mostrarSeccion('productos')">Productos</button>
+</nav>
+
+<div class="container">
+
+<!-- INICIO -->
+<div id="inicio">
+
+    <h2>LA PAUSA PERFECTA DE TU DÍA 💜</h2>
+
+    <div class="galeria">
+        <img src="img/frutos rojos.jpg">
+        <img src="img/cerdo.jpg">
+        <img src="img/empanadas.jpg">
+    </div>
+
+    <h3>🚀 Servicios</h3>
+    <p>✔ Servicio a domicilio</p>
+    <p>✔ estaremos en sus eventos con nuestras delicias</p>
+
+    <h3>📞 Contacto</h3>
+    <p>3137213898</p>
+
+    <h3>🔥 Nuestro sabor</h3>
+    <img src="https://images.unsplash.com/photo-1542826438-bd32f43d626f"
+width="80%"
+style="border-radius:10px;">
+<h3>🎯 Misión</h3>
+<p>
+En Antojitos Pa’ Picar ofrecemos snacks, postres y pasabocas de alta calidad,
+preparados con dedicación y sabor casero, brindando un servicio rápido y confiable
+para satisfacer los antojos de nuestros clientes.
+</p>
+
+<h3>🚀 Visión</h3>
+<p>
+Ser una empresa reconocida por la calidad y el sabor de nuestros productos,
+destacándonos como una de las mejores opciones en antojitos, expandiendo nuestro
+servicio a más lugares y creciendo constantemente.
+</p>
+
+</div>
+
+<!-- PRODUCTOS -->
+<div id="productos" style="display:none;">
+
+<div class="productos-container">
+
+    <!-- PRODUCTOS -->
+    <div class="productos-grid">
+
+        <div class="producto">
+            <img src="img/cafe.jpg">
+            <h3>cafe</h3>
+            <p>$10000</p>
+            <button class="comprar" onclick="agregar('Hamburguesa',10000)">Comprar</button>
+        </div>
+
+        <div class="producto">
+            <img src="img/carne desmechada.jpg">
+            <h3>carne desmechada</h3>
+            <p>$5000</p>
+            <button class="comprar" onclick="agregar('Papas',5000)">Comprar</button>
+        </div>
+
+        <div class="producto">
+            <img src="img/cerdo.jpg">
+            <h3>cerdo</h3>
+            <p>$3000</p>
+            <button class="comprar" onclick="agregar('Empanadas',3000)">Comprar</button>
+        </div>
+        <div class="producto">
+            <img src="img/chocolate.jpg">
+            <h3>chocolate</h3>
+            <p>$3000</p>
+            <button class="comprar" onclick="agregar('Empanadas',3000)">Comprar</button>
+        </div>
+        <div class="producto">
+            <img src="img/deditos de queso.jpg">
+            <h3>deditos de queso</h3>
+            <p>$3000</p>
+            <button class="comprar" onclick="agregar('Empanadas',3000)">Comprar</button>
+        </div>
+        <div class="producto">
+            <img src="img/empanadas.jpg">
+            <h3>Empanadas</h3>
+            <p>$3000</p>
+            <button class="comprar" onclick="agregar('Empanadas',3000)">Comprar</button>
+        </div>
+        <div class="producto">
+            <img src="img/frutos rojos.jpg">
+            <h3>fruto rojos</h3>
+            <p>$3000</p>
+            <button class="comprar" onclick="agregar('Empanadas',3000)">Comprar</button>
+        </div>
+        <div class="producto">
+            <img src="img/galleta.jpg">
+            <h3>galleta</h3>
+            <p>$3000</p>
+            <button class="comprar" onclick="agregar('Empanadas',3000)">Comprar</button>
+        </div>
+        <div class="producto">
+            <img src="img/granizados.jpg">
+            <h3>granizados</h3>
+            <p>$3000</p>
+            <button class="comprar" onclick="agregar('Empanadas',3000)">Comprar</button>
+        </div>
+        <div class="producto">
+            <img src="img/jamon.jpg">
+            <h3>jamon</h3>
+            <p>$3000</p>
+            <button class="comprar" onclick="agregar('Empanadas',3000)">Comprar</button>
+        </div>
+        <div class="producto">
+            <img src="img/leche klim.jpg">
+            <h3>leche klim</h3>
+            <p>$3000</p>
+            <button class="comprar" onclick="agregar('Empanadas',3000)">Comprar</button>
+        </div>
+        <div class="producto">
+            <img src="img/milo.jpg">
+            <h3>milo</h3>
+            <p>$3000</p>
+            <button class="comprar" onclick="agregar('Empanadas',3000)">Comprar</button>
+        </div>
+        <div class="producto">
+            <img src="img/panseroti.jpg">
+            <h3>panseroti</h3>
+            <p>$3000</p>
+            <button class="comprar" onclick="agregar('Empanadas',3000)">Comprar</button>
+        </div>
+        <div class="producto">
+            <img src="img/pollo.jpg">
+            <h3>pollo</h3>
+            <p>$3000</p>
+            <button class="comprar" onclick="agregar('Empanadas',3000)">Comprar</button>
+        </div>
+        <div class="producto">
+            <img src="img/tres leche.jpg">
+            <h3>tres leche</h3>
+            <p>$3000</p>
+            <button class="comprar" onclick="agregar('Empanadas',3000)">Comprar</button>
+        </div>
+        
+
+    </div>
+
+    <!-- CARRITO -->
+    <div class="carrito">
+        <h2>🛒 Carrito</h2>
+        <ul id="lista"></ul>
+        <h3 id="total"></h3>
+        <button onclick="enviarWhatsApp()" 
+        style="background:green; color:white; padding:10px; border:none; border-radius:5px; cursor:pointer;">
+        📲 Enviar pedido por WhatsApp
+    </button>
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+let carrito = [];
+
+function mostrarSeccion(seccion) {
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("productos").style.display = "none";
+    document.getElementById(seccion).style.display = "block";
+}
+
+function agregar(nombre, precio) {
+    carrito.push({nombre, precio});
+    mostrar();
+}
+
+function mostrar() {
+    let lista = document.getElementById("lista");
+    let total = 0;
+
+    lista.innerHTML = "";
+
+    carrito.forEach((p, i) => {
+        total += p.precio;
+
+        lista.innerHTML += `
+        <li>
+            ${p.nombre} - $${p.precio}
+            <button onclick="eliminar(${i})">❌</button>
+        </li>`;
+    });
+
+    document.getElementById("total").innerText = "Total: $" + total;
+}
+
+function eliminar(i) {
+    carrito.splice(i,1);
+    mostrar();
+}
+
+function enviarWhatsApp() {
+    if(carrito.length === 0){
+        alert("El carrito está vacío");
+        return;
+    }
+
+    let mensaje = "Hola, quiero hacer el siguiente pedido:%0A";
+    let total = 0;
+
+    carrito.forEach(p => {
+        mensaje += `- ${p.nombre} $${p.precio}%0A`;
+        total += p.precio;
+    });
+
+    mensaje += `%0ATotal: $${total}`;
+
+    let numero = "573239499495"; // CAMBIA POR TU NÚMERO
+
+    let url = `https://wa.me/${numero}?text=${mensaje}`;
+    window.open(url, "_blank");
+}
+</script>
+</body>
+</html>
